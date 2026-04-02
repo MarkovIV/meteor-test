@@ -1,0 +1,27 @@
+{
+  "name": "meteor-test",
+  "private": true,
+  "scripts": {
+    "start": "meteor run",
+    "start:settings": "meteor run --settings settings.json",
+    "generate-settings": "bun run scripts/generate-settings.ts",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "dev": "bun run generate-settings && meteor run --settings settings.json"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.26.0",
+    "bootstrap": "^5.3.3",
+    "jquery": "^3.7.1",
+    "meteor-node-stubs": "^1.2.12",
+    "mysql2": "^3.11.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.20"
+  },
+  "meteor": {
+    "mainModule": {
+      "client": "client/main.ts",
+      "server": "server/main.ts"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Meteor packages used by this project, one per line.
+
+meteor-base
+mongo
+blaze-html-templates
+jquery
+reactive-var
+tracker
+standard-minifier-css
+standard-minifier-js
+es5-shim
+ecmascript
+typescript
+shell-server
+check
+vlasky:mysql

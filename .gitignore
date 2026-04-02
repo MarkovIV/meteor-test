@@ -1,0 +1,6 @@
+node_modules/
+.meteor/local
+
+# Secrets and generated Meteor settings (use .env + bun run generate-settings).
+.env
+settings.json

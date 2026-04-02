@@ -1,0 +1,47 @@
+-- Keep in sync with scripts/schema-and-seed.sql (Docker first-time init).
+-- Executed by mysql:8.0 image into MYSQL_DATABASE.
+
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS positions (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(255) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS customers (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  fname VARCHAR(255) NOT NULL,
+  lname VARCHAR(255) NOT NULL,
+  position_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_customers_position
+    FOREIGN KEY (position_id) REFERENCES positions (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS translations (
+  token VARCHAR(255) NOT NULL,
+  translation VARCHAR(255) NOT NULL,
+  PRIMARY KEY (token)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO positions (id, name) VALUES
+  (1, 'officer'),
+  (2, 'manager'),
+  (3, 'operator')
+ON DUPLICATE KEY UPDATE name = VALUES(name);
+
+INSERT INTO customers (id, fname, lname, position_id) VALUES
+  (1, 'Dino', 'Fabrello', 1),
+  (2, 'Walter', 'Marangoni', 2),
+  (3, 'Angelo', 'Ottogialli', 3)
+ON DUPLICATE KEY UPDATE
+  fname = VALUES(fname),
+  lname = VALUES(lname),
+  position_id = VALUES(position_id);
+
+INSERT INTO translations (token, translation) VALUES
+  ('officer', 'Специалист'),
+  ('manager', 'Менеджер'),
+  ('operator', 'Оператор')
+ON DUPLICATE KEY UPDATE translation = VALUES(translation);

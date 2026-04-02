@@ -1,0 +1,3 @@
+# MySQL Docker init and config must be LF (avoid broken .sh / SQL in Linux).
+docker/mysql/init/** text eol=lf
+docker/mysql/conf.d/** text eol=lf

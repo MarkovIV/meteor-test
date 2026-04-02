@@ -1,0 +1,10 @@
+[mysqld]
+# Same settings as docker-compose.yml `command` (used there because Windows
+# bind-mounts can make this file world-writable and MySQL 8 ignores it).
+# For MySQL outside Docker, keep this file under /etc/mysql/conf.d/.
+# Required for vlasky:mysql / mysql-live-select (ZongJi binlog tailer).
+# See: https://github.com/vlasky/mysql-live-select#installation
+
+server-id = 1
+log_bin = /var/lib/mysql/mysql-bin
+binlog_format = ROW

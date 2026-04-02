@@ -1,0 +1,8 @@
+{
+  "meteorRelease": "METEOR@3.0.4",
+  "appId": "uq4ljdub0qk9.uo49oxye9jk9",
+  "clientArchs": [
+    "web.browser",
+    "web.browser.legacy"
+  ]
+}
